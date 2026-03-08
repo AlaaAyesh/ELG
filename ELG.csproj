@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <EmbeddedResource Include="image\elg.ico" />
+  </ItemGroup>
+
+  <!-- Exclude helper tool sources from ELG build -->
+  <ItemGroup>
+    <Compile Remove="CreateIcon\**\*.cs" />
+    <None Remove="CreateIcon\**\*" />
+    <EmbeddedResource Remove="CreateIcon\**\*" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationIcon>image\\elg.ico</ApplicationIcon>
+    <AssemblyName>ELG</AssemblyName>
+    <RootNamespace>ELG</RootNamespace>
+    <Product>ELG - Edary License Generator</Product>
+    <Version>1.0.0</Version>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+  </PropertyGroup>
+</Project>
